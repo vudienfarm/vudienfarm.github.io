@@ -59,6 +59,12 @@ h3{font-size:18px;line-height:1.5;margin:0 0 6px}
 .card .body{padding:18px 18px 20px;flex:1;display:flex;flex-direction:column}
 .card .body p{margin:0 0 12px;font-size:15px}
 .card .more{margin-top:auto;font-weight:700;font-size:14px}
+/* one product only: wide horizontal card */
+.g2.single{grid-template-columns:1fr}
+.single .card{flex-direction:row}
+.single .card>img{width:50%;height:auto;object-fit:cover}
+.single .card .tag{align-self:flex-start}
+.single .card .body{padding:24px 26px;justify-content:center}
 .tag{display:inline-block;font-size:12px;background:var(--green-lt);color:var(--green-dk);border-radius:4px;padding:1px 8px;margin-bottom:6px}
 .noimg{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#efeadc,#efeadc 10px,#e6e0cf 10px,#e6e0cf 20px);display:grid;place-items:center;color:#7d7560;font-size:14px}
 .point{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
@@ -108,6 +114,7 @@ ul.check{padding-left:1.2em;margin:8px 0}
 @media (max-width:860px){
   .g3,.g4{grid-template-columns:1fr 1fr} ol.steps{grid-template-columns:1fr}
   .product{grid-template-columns:1fr;gap:16px}
+  .single .card{flex-direction:column} .single .card>img{width:100%}
   .site-footer .cols{grid-template-columns:1fr}
 }
 @media (max-width:560px){
