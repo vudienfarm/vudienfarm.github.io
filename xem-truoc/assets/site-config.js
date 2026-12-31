@@ -6,6 +6,24 @@ window.VD_CONFIG = {
   GA_MEASUREMENT_ID: "G-4WCSVZ7T3F",
   // Nơi nhận phiếu liên hệ/báo giá (kiểu Formspree: https://formspree.io/f/xxxxxxx). Để trống = phiếu chưa gửi được, trang báo khách gọi/nhắn Zalo.
   FORM_ENDPOINT: "",
+  // Nối phiếu liên hệ/báo giá với Google Form (biểu mẫu Google ghi vào bảng câu trả lời). Có GOOGLE_FORM thì dùng cách này; để trống thì dùng FORM_ENDPOINT ở trên.
+  GOOGLE_FORM: {
+    action: "https://docs.google.com/forms/d/e/1FAIpQLSfgnkJeAQz2pQuUuaugHVwZTrxphQ2d8kGXHZS0DNpM3qUpjw/formResponse",
+    entries: {
+      loai_phieu: "entry.994991893",
+      trang: "entry.1659959899",
+      ten: "entry.184970927",
+      sdt: "entry.165531431",
+      nhu_cau: "entry.1914039197",
+      noi_dung: "entry.546404860",
+      khach: "entry.52640937",
+      loai: "entry.2145005012",
+      luong: "entry.1837713556",
+      ghi_chu: "entry.901383119",
+      mau_thu: "entry.1988065862",
+      dong_y: "entry.1957302308"
+    }
+  },
   // Email nhận liên hệ hiện ở chân trang. Để trống = ẩn.
   EMAIL: "",
   PHONE: "0986564343",

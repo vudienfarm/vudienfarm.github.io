@@ -61,17 +61,24 @@ $$('[data-map]').forEach(function(m){if(!q){m.hidden=true;return}var ifr=documen
 /* ---- Phiếu liên hệ / báo giá ---- */
 function show(f,cls){['.kq','.kq-loi','.kq-chua'].forEach(function(c){var e=f.querySelector(c);if(e)e.style.display=(c==='.'+cls)?'block':'none'});var e=f.querySelector('.'+cls);if(e){e.setAttribute('tabindex','-1');e.focus({preventScroll:true});e.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 $$('form[data-form]').forEach(function(f){
- var note=f.querySelector('.form-note-chua');if(note)note.hidden=!!C.FORM_ENDPOINT;
+ var G=C.GOOGLE_FORM||{},dungGoogle=!!(G.action&&G.entries);
+ var note=f.querySelector('.form-note-chua');if(note)note.hidden=dungGoogle||!!C.FORM_ENDPOINT;
  f.addEventListener('submit',function(e){e.preventDefault();var ok=true,first=null;
   $$('[required]',f).forEach(function(i){var bad=(i.type==='checkbox')?!i.checked:!i.value.trim();if(!bad&&i.type==='tel'&&i.value.replace(/\D/g,'').length<9)bad=true;i.setAttribute('aria-invalid',bad?'true':'false');if(bad){ok=false;first=first||i}});
   if(!ok){first.focus();return}
   var hp=f.querySelector('.hp input');if(hp&&hp.value){return}
-  if(!C.FORM_ENDPOINT){show(f,'kq-chua');return}
+  if(!dungGoogle&&!C.FORM_ENDPOINT){show(f,'kq-chua');return}
   var data={};$$('input,select,textarea',f).forEach(function(i){if(!i.name||i.closest('.hp'))return;if(i.type==='checkbox')data[i.name]=i.checked?'Có':'Không';else data[i.name]=i.value.trim()});
-  data.loai_phieu=f.getAttribute('data-form');data.trang=location.href;
+  data.loai_phieu=f.getAttribute('data-form')==='quote'?'Phiếu báo giá':'Phiếu liên hệ';
+  // Trang gửi: đường dẫn trang kèm tham số nguồn (utm_...) để biết khách đến từ kênh nào.
+  data.trang=location.pathname+location.search;
   var btn=f.querySelector('button[type=submit]'),txt=btn.textContent;btn.disabled=true;btn.textContent='Đang gửi…';
-  fetch(C.FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-   .then(function(r){if(!r.ok)throw new Error(r.status);show(f,'kq');track(f.getAttribute('data-form')==='quote'?'submit_quote':'submit_contact',{trang:location.pathname});f.reset()})
+  var gui;
+  if(dungGoogle){var body=new URLSearchParams();Object.keys(G.entries).forEach(function(k){if(data[k]!==undefined&&data[k]!=='')body.append(G.entries[k],data[k])});
+   // no-cors: Google Form không trả lời CORS, nên không đọc được kết quả; chỉ biết gửi đi được hay lỗi mạng.
+   gui=fetch(G.action,{method:'POST',mode:'no-cors',body:body});}
+  else gui=fetch(C.FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)}).then(function(r){if(!r.ok)throw new Error(r.status)});
+  gui.then(function(){show(f,'kq');track(f.getAttribute('data-form')==='quote'?'submit_quote':'submit_contact',{trang:location.pathname});f.reset()})
    .catch(function(){show(f,'kq-loi')})
    .then(function(){btn.disabled=false;btn.textContent=txt});
  });
