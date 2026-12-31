@@ -3,7 +3,7 @@
    Sửa xong chỉ cần tải lại trang, không phải sửa từng trang. */
 window.VD_CONFIG = {
   // Đo lường Google Analytics 4: mã dạng "G-XXXXXXXXXX". Để trống = không tải Google Analytics.
-  GA_MEASUREMENT_ID: "",
+  GA_MEASUREMENT_ID: "G-4WCSVZ7T3F",
   // Nơi nhận phiếu liên hệ/báo giá (kiểu Formspree: https://formspree.io/f/xxxxxxx). Để trống = phiếu chưa gửi được, trang báo khách gọi/nhắn Zalo.
   FORM_ENDPOINT: "",
   // Email nhận liên hệ hiện ở chân trang. Để trống = ẩn.
@@ -19,11 +19,11 @@ window.VD_CONFIG = {
   GOOGLE_BUSINESS_URL: "",
   // Mạng xã hội: để trống = không hiện biểu tượng.
   SOCIAL: {
-    facebook: "",
-    instagram: "",
+    facebook: "https://www.facebook.com/profile.php?id=61597504230589",
+    instagram: "https://www.instagram.com/vudienfarm/",
     zalo_oa: "",
     tiktok: "",
-    youtube: "",
+    youtube: "https://www.youtube.com/@vudienfarm",
     x: "https://x.com/vudienfarm",
     google_maps: ""
   }
